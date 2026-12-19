@@ -1,0 +1,15 @@
+name = "bernoulliFrames"
+version = "1.0.0"
+defaultTargets = ["BernoulliFrames"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "6fbdced1be1cb1154052f19f5ca64052e32dc819"
+
+[[lean_lib]]
+name = "BernoulliFrames"

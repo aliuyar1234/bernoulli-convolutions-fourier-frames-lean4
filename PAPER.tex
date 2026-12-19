@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={Fourier frames for non-spectral Bernoulli convolutions},
+  pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\ExplSyntaxOn
+\NewDocumentCommand{\doi}{m}{
+  \tl_if_in:nnTF {#1}{@@}{Private~draft}{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+}
+\ExplSyntaxOff
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Law}{Law}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{\textbf{Fourier frames for non-spectral Bernoulli convolutions}\\[4pt]
+\large A counterexample to Conjecture 5.1 of Fu, Song and Wang}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/bernoulli-fourier-frames/}{aliuyar.dev}}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For Lebesgue almost every $0<r<1/3$, the law of $\sum_{i\ge1}\omega_i r^i$
+with independent fair bits admits a Fourier frame with frequencies in $\Z$,
+although it has no three mutually orthogonal exponentials even with real
+frequencies. This disproves the conjecture that $1/r$ must be an even
+integer. We separate finite integer combinations of the scales from the
+difference set, except for exact digit matches. A nonnegative trigonometric
+filter can then act on a prescribed block of digits. We choose the next
+block long enough to control the tail of that filter. Summing the blocks
+gives a weighted frame on $\Z$; finite frame partitions remove the weights.
+The exceptional parameters remain unclassified.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 42C15, 28A80. \quad
+\textbf{Keywords.} Fourier frames, Bernoulli convolutions, spectral measures.\par
+\noindent\textbf{Preprint and Lean sources.} \href{https://doi.org/10.5281/zenodo.25418352}{doi:\nolinkurl{10.5281/zenodo.25418352}} \quad $\cdot$ \quad \href{https://github.com/aliuyar1234/bernoulli-convolutions-fourier-frames-lean4}{Lean sources and verification}.\par
+\medskip\noindent\textbf{Status.} Lean 4 checks the main theorem and the negation of the
+conjecture using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Independent human peer review is pending.\par\normalsize
+
+\section{The assertion and the counterexample}
+
+Let $e(t)=\exp(2\pi i t)$, $e_\lambda(x)=e(\lambda x)$. For a probability
+measure $\mu$, a Fourier frame means a countable \emph{set} $\Lambda\subset\R$
+and constants $0<A\le B<\infty$ such that
+\begin{equation}\label{eq:frame}
+ A\|f\|_2^2\le \sum_{\lambda\in\Lambda}|\widehat{f\mu}(\lambda)|^2
+ \le B\|f\|_2^2,\qquad
+ \widehat{f\mu}(\lambda)=\int f(x)e(-\lambda x)\,d\mu(x),\qquad f\in L^2(\mu).
+\end{equation}
+There are no weights or repetitions in \eqref{eq:frame}. We work with
+\[
+ \mu=\mu_r=\Law\left(\sum_{i\ge1}\omega_i r^i\right),
+ \qquad \mathbb P(\omega_i=0)=\mathbb P(\omega_i=1)=1/2
+\]
+on the product probability space of independent bits. In the notation of
+Fu, Song and Wang \cite[(1.2), (2.1) and Conjecture 5.1]{FSW}, the question is
+whether, for every $0<r\le1/2$ and $d>0$,
+\[
+ \mu_{r,d}=\Law\left(\sum_{i\ge1}\frac{d(2\omega_i-1)r^i}{2}\right)
+ \text{ admits a Fourier frame}
+ \quad\Longleftrightarrow\quad \exists k\in\mathbb N_{>0}:\ r=\frac{1}{2k}.
+\]
+This law is the pushforward of $\mu_r$ by $x\mapsto d(x-D/2)$, where
+$D=r/(1-r)$. Dividing the frequencies by $d$ preserves the frame bounds
+and orthogonality: the pullback is unitary and translation only adds phases.
+
+\begin{theorem}\label{thm:main}
+There is a dense $G_\delta$ set $\mathcal G\subset(0,1/3)$ of full Lebesgue
+measure in this interval consisting of transcendental numbers. For each
+$r\in\mathcal G$ there is a set $\Lambda\subset\Z$ such that, for every
+$d>0$, $\Lambda/d$ is a Fourier frame spectrum for $\mu_{r,d}$. No three
+real-frequency exponentials are pairwise orthogonal for this measure.
+\end{theorem}
+
+This disproves the necessity direction of \cite[Conjecture 5.1]{FSW}.
+It also disproves the $N=2$ instance of \cite[Conjecture 5.11]{WT}:
+counting measure on $\Lambda$ is a frame measure for the uncentered
+law $\mu_r$ in \cite[(1.1)--(1.2)]{WT}. The orthonormal basis
+classification of Dai \cite{Dai} is unchanged. The
+nonexistence results for odd integer bases \cite{DLT} and odd integral
+powers of $1/r$ \cite{FSW,FW} concern parameters outside our set. Lai and
+Wang \cite{LW} constructed non-spectral fractal measures with frames using
+varying scales. Here one fixed ratio and one fixed two-digit alphabet
+are used at every step.
+
+\section{Separating the frequencies of a filter}
+
+Put $K=\{\sum_{i\ge1}\omega_i r^i:\omega_i\in\{0,1\}\}\subset[0,D]$.
+For $0<r<1/3$ we have $D<1/2$. Let $\mathcal G$ consist of those such $r$
+for which, whenever $m=(m_i)_{i\ge1}$ is a finitely supported integer
+sequence, $k\in\Z$ and $z_i\in\{-1,0,1\}$,
+\begin{equation}\label{eq:sep}
+ k+\sum_{i\ge1}m_i r^i=\sum_{i\ge1}z_i r^i
+ \quad\Longrightarrow\quad k=0\ \text{and}\ m_i=z_i\ \text{for every }i.
+\end{equation}
+The right side of the equality ranges over exactly $K-K$. The integer $k$
+accounts for working on $\T=\R/\Z$. Taking $z=0$ shows that every
+$r\in\mathcal G$ is transcendental.
+
+\begin{lemma}\label{lem:generic}
+$\mathcal G$ is a dense $G_\delta$ of full Lebesgue measure in $(0,1/3)$.
+\end{lemma}
+\begin{proof}
+For fixed $k,m$ omit the trivial choice $k=0$, $z=m$ if it exists.
+In that case no other $z$ works: at the first difference $i$ the leading
+gap is at least $r^i$ and the remaining sum has magnitude at most
+$2Dr^i<r^i$. For the other $k,m$ the set of parameters admitting any
+$z$ is relatively closed by compactness of the sequence space and uniform
+convergence on compact intervals.
+
+Fix one such pair and $[a,b]\subset(0,1/3)$. Each function
+\[
+ F_z(t)= k+\sum_{i\ge1}(m_i-z_i)t^i
+\]
+is analytic on $(-1,1)$ and not identically zero. At any root $x$ of
+order $s\ge1$ the derivative $F_z^{(s-1)}$ has a simple zero. There is
+an open interval $I$ with rational endpoints containing $x$ and a positive
+integer $p$ such that $|t-x|\le p|F_z^{(s-1)}(t)|$ for $t\in I$. Group
+the roots, allowing $z$ to vary, by $s,p,I$.
+
+If $x,y\in[a,b]$ belong to the same group, with $z,z'$ sharing a prefix
+of length $L\ge s$, then
+\[
+ |x-y|\le p\,|F_z^{(s-1)}(y)-F_{z'}^{(s-1)}(y)|
+ \le C_{p,s,b} L^{s-1} b^L.
+\]
+The last estimate follows by summing $2i^{s-1}b^{i-s+1}$ for $i>L$.
+There are at most $3^L$ prefixes. Since $3b<1$, the roots in this group
+form a null set. Take the countable union over $s,p,I$, an exhaustion by
+compact intervals, and $k,m$. Thus the complement of $\mathcal G$ in the
+interval is null and relatively $F_\sigma$, as required.
+\end{proof}
+
+\section{A positive filter on one block of bits}
+
+Fix $r\in\mathcal G$. Identify $H=L^2(\mu)$ with the product-bit Hilbert
+space by the coding map, a homeomorphism onto $K$ by first-difference
+separation. Write $P_n$ for conditional expectation on the first $n$ bits
+and $P_0$ for projection onto the constants. The projections increase
+strongly to $I$, since cylinder functions are dense.
+
+For $0\le l<n$, let $J=\{l+1,\ldots,n\}$ and $s=n-l$. On the $s$ bits of
+$J$ let $P$ be projection onto constants and $Q=I-P$. When $L\ge n$,
+$Q^{[L]}$ acts as $Q$ on $J$ and the identity on all other bits through $L$.
+For a bit matrix we use ordinary matrix multiplication; the uniform
+probability on a finite cube differs from counting measure by a scalar.
+
+\begin{lemma}\label{lem:filter}
+For $0<\varepsilon<1$ there is a nonnegative trigonometric polynomial on $\T^J$
+of the form $W(t)=\sum_{m\in\Z^J}c_m e(m\cdot t)$ such that the matrix
+$M=(c_{u-v})_{u,v\in\{0,1\}^J}$ satisfies
+\begin{equation}\label{eq:matrix}
+ \|M-Q\|\le\varepsilon.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose an integer $N\ge2$ with $s/N\le\varepsilon$. Use the Fej\'er
+kernel $F_N(t)=N^{-1}|\sum_{a=0}^{N-1}e(at)|^2$, whose coefficient at
+$m$ is $(1-|m|/N)_+$. Put
+\[
+ W(t)=2^{-s}\!\sum_{h\in\{0,1\}^J\setminus\{0\}}
+           \prod_{i\in J} F_N(t_i-h_i/2).
+\]
+For $m_i\in\{-1,0,1\}$ the sum of the signs $(-1)^{m\cdot h}$ over
+\emph{all} $h$ is $2^s\one_{m=0}$. Omitting $h=0$ gives
+\[
+ c_{u-v}=\one_{u=v}-2^{-s}(1-1/N)^{\#\{i:u_i\ne v_i\}}.
+\]
+Each entry differs from $Q_{u,v}=\one_{u=v}-2^{-s}$ by at most
+$2^{-s}s/N$. All absolute row and column sums of the difference are
+therefore at most $\varepsilon$, proving \eqref{eq:matrix}.
+\end{proof}
+
+\section{Moving the cutoff beyond the block}
+
+For $0<h\le1/2$ write $\tau_h(t)=(1-\operatorname{dist}(t,\Z)/h)_+$ on
+$\T$. Its Fourier coefficients are
+\[
+ a_h(k)=h^{-1}\left|\int_0^h e(-kx)\,dx\right|^2\quad (k\in\Z).
+\]
+Indeed $\tau_h$ is the normalized periodic autocorrelation of $\one_{[0,h]}$.
+These coefficients are nonnegative and sum to one by Parseval, so their
+Fourier series converges absolutely and equals $\tau_h$ everywhere.
+On a fresh copy of $H$ let $T$ have kernel $1-2|x-y|$, $x,y\in K$.
+Since $D<1/2$, this is $\tau_{1/2}(x-y)$. Hence
+\begin{equation}\label{eq:tail}
+ \tfrac12 P_0\le T\le I.
+\end{equation}
+Indeed $T$ is an average of rank-one projections onto $e_k$, with
+weights $a_{1/2}(k)$, the weight of $e_0$ being $1/2$.
+
+\begin{proposition}\label{prop:block}
+For any $l,n,\varepsilon$ as in Lemma~\ref{lem:filter} there are summable
+weights $w(k)\ge0$ on $\Z$ whose quadratic form
+$\sum_k w(k)|\widehat{f\mu}(k)|^2=\langle Sf,f\rangle$ satisfies
+\begin{equation}\label{eq:block}
+ \tfrac12(P_n-P_l)-\varepsilon I\le S\le I-P_l+\varepsilon I.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $W$ as above and extend each of its finitely many modes $m$ by zero
+off $J$. Write $p_m=\sum_i m_i r^i$. For $L\ge n$ to be chosen and
+$h=r^L/2$, set
+\begin{equation}\label{eq:weights}
+ w(k)=2^L a_h(k)\,W\big((kr^i)_{i\in J}\big).
+\end{equation}
+These weights are nonnegative and summable since $W$ is bounded. Expanding
+the square, the kernel of $S$ (output variable $x$, input variable $y$) is
+\begin{equation}\label{eq:kernel}
+ \sum_{k\in\Z} w(k)e(k(x-y))=2^L\sum_m c_m\tau_h(x-y-p_m).
+\end{equation}
+Here $W(-t)=W(t)$, so changing the signs of the modes leaves the sum
+unchanged. Absolute convergence justifies all exchanges.
+
+Let $x=\sum_i u_i r^i$, $y=\sum_i v_i r^i$. For each mode the pairs with
+$u_i-v_i\ne m_i$ for at least one $i\le n$ form a compact set. On this
+set $\operatorname{dist}(x-y-p_m,\Z)>0$ by \eqref{eq:sep}. Choose $L\ge n$
+so large that $h$ is smaller than all these finitely many positive minima,
+ignoring empty sets. In particular every mode with some $|m_i|>1$ drops
+out. No quantitative lower bound independent of the filter is required.
+
+When the first $n$ differences agree, $x-y-p_m$ is a tail difference of
+magnitude at most $r^nD<1/2$. If there is a first mismatch at $n<i\le L$,
+its magnitude is at least $(1-D)r^i>h$. Thus a mode contributes only if
+all the first $L$ differences agree. In that case $x-y-p_m=r^L(x'-y')$,
+where $x',y'$ code the tails after $L$, and the tent equals $1-2|x'-y'|$.
+
+Split the space at $L$ as the first $L$ bits times an independent copy of
+$H$. In \eqref{eq:kernel} the factor $2^L$ cancels the probability $2^{-L}$
+of an input prefix. There is at most one surviving mode for each pair of
+prefixes. Consequently the operator is exactly
+\[
+ S=\left(I_{\{1,\ldots,l\}}\otimes M\otimes I_{\{n+1,\ldots,L\}}\right)
+           \otimes T,
+\]
+with identities on the indicated bits. In this formula a missing coefficient
+means zero. By \eqref{eq:matrix} and \eqref{eq:tail}, $S$ is within
+$\varepsilon$ in operator norm of $U=Q^{[L]}\otimes T$. This positive
+contraction kills $P_lH$, so $U\le I-P_l$. Also
+$U\ge\tfrac12(Q^{[L]}\otimes P_0)\ge\tfrac12(P_n-P_l)$, since functions in
+$(P_n-P_l)H$ depend only on the first $n$ bits and have zero block mean
+for each initial $l$-tuple. This proves \eqref{eq:block}.
+\end{proof}
+
+\section{Choosing the next block}
+
+The upper bound in \eqref{eq:block} cannot be summed directly. Start with
+$b_0=0$, $b_1=1$. Having chosen $b_j<b_{j+1}$, apply
+Proposition~\ref{prop:block} with $l=b_j$, $n=b_{j+1}$ and
+$\varepsilon_j=2^{-j}/8$ to obtain $w_j,S_j$, writing
+$E_j(f)=\langle S_j f,f\rangle$. Only \emph{afterwards} choose
+$m=b_{j+2}>b_{j+1}$ so large that
+\[
+ \sum_k w_j(k)\|(I-P_m)e_k\|^2\le\varepsilon_j.
+\]
+This is possible by dominated convergence since $w_j$ is summable and
+$P_m\to I$ strongly. Cauchy--Schwarz gives
+$E_j((I-P_m)f)\le\varepsilon_j\|f\|^2$ uniformly in $f$. By
+$E_j(f)\le2E_j(P_m f)+2E_j((I-P_m)f)$ and \eqref{eq:block},
+\[
+ \tfrac12(P_{b_{j+1}}-P_{b_j})-\varepsilon_j I\le S_j
+ \le 2(P_{b_{j+2}}-P_{b_j})+4\varepsilon_j I.
+\]
+The lower projections sum strongly to $I-P_0$, while the upper ones
+cover each difference $P_{b_{j+1}}-P_{b_j}$ at most twice. Add frequency
+zero with weight one, contributing $P_0$. Since $\sum_{j\ge0}\varepsilon_j=1/4$,
+nonnegative summation gives
+\begin{equation}\label{eq:final}
+ \tfrac14\|f\|^2\le\sum_{k\in\Z} w_*(k)|\widehat{f\mu}(k)|^2\le 6\|f\|^2,
+ \qquad w_*(k)=\one_{k=0}+\sum_{j\ge0} w_j(k).
+\end{equation}
+In particular, testing on $e_k$ gives $w_*(k)\le6$ for every $k$.
+
+\section{Removing the weights}
+
+At this point one can invoke Freeman and Speegle \cite[Theorem 1.3]{FS}:
+the unit vectors $e_k$ form a bounded continuous frame on $\Z$ with
+measure $w_*$, in a separable Hilbert space. Any sample with frame
+bounds $A',B'$ has multiplicity at most $B'$ at $k$, by testing on
+$e_k$. Keeping each frequency once gives bounds $A'/B',B'$.
+
+For completeness we give the countable version used in the formal proof.
+It uses only a finite partition theorem. To pass to a limit we need the
+lower estimate to hold on \emph{fixed finite sets} of indices, otherwise
+the energy of the chosen samples could escape to infinity.
+
+\begin{lemma}\label{lem:sample}
+Let $(v_k)_{k\in\Z}$ be unit vectors in a separable complex Hilbert space.
+Suppose $w_k\ge0$ and
+\[
+ \tfrac14\|x\|^2\le\sum_k w_k |\langle x,v_k\rangle|^2\le6\|x\|^2
+ \quad\text{for every }x.
+\]
+There is a set $S\subset\Z$ for which $(v_k)_{k\in S}$ is a frame with
+bounds $1/(2C),C$, where $C=345600$.
+\end{lemma}
+\begin{proof}
+We use the iterated finite frame partition from the Kadison--Singer
+theorem \cite{MSS,NOU}, in the following form proved in \cite{PL}.
+If vectors of norm at most one in a finite-dimensional complex Hilbert
+space have bounds $a,96a$ with $a>100$, their indices can be partitioned
+into cells each having bounds $25,3600\cdot96=C$.
+
+Write $H_k(x)=|\langle x,v_k\rangle|^2$ and fix a dense sequence
+$(g_n)_{n\ge0}$ in the unit sphere. Choose finite sets $F_n\subset\Z$
+such that
+\[
+ \sum_{k\notin F_n} w_k H_k(g_n)\le 2^{-n}/(64C).
+\]
+For any finite collection $X$ of upper test vectors and finite set $A$
+of lower test indices, we seek a subset $S$ satisfying
+\begin{equation}\label{eq:tests}
+ \sum_{k\in S\cap T} H_k(x)\le C\|x\|^2\quad(x\in X,\ T\subset\Z\text{ finite}),
+ \qquad \sum_{k\in S\cap F_n} H_k(g_n)\ge1/C\quad(n\in A).
+\end{equation}
+Let $V$ be the span of $v_0$, $X$, the $g_n$ for $n\in A$, and all $v_k$
+with $k\in\bigcup_{n\in A} F_n$. Project the vectors $v_k$ orthogonally
+onto $V$. This preserves $H_k$ on $V$ and does not increase the norms.
+By compactness of the unit sphere of $V$, there is a finite set $E$ of
+indices such that the weighted sum over $E$ still has lower bound $1/8$
+on $V$. Indeed the strict inequalities with finite sums cover the sphere,
+and taking a union of index sets only increases the sum.
+
+Set $a=101+|E|$ and use $\lfloor16a w_k\rfloor$ copies of each projected
+vector with $k\in E$. The resulting frame on $V$ has lower bound at least
+$2a-|E|\ge a$ and upper bound at most $96a$. Give each copy cost
+$\sum_{n\in A:\,k\notin F_n} H_k(g_n)$. The total cost is at most
+$16a/(32C)=a/(2C)$. Apply the finite partition theorem. There are at least
+$a/C$ cells by testing on $v_0$, so some cell has cost at most one.
+
+Let $S$ be the set of original indices in this cell. Dropping repetitions
+preserves the upper bound. For each $n\in A$, the sum on the cell for
+$g_n$ before dropping repetitions is at least $25$, of which at most one
+lies outside $F_n$. Each $k\in F_n$ occurs at most $C$ times, by the upper
+bound tested on $v_k\in V$. Thus the sum on $S\cap F_n$ is at least
+$24/C$, proving \eqref{eq:tests}.
+
+All the conditions in \eqref{eq:tests} are closed in the compact space
+$\{0,1\}^{\Z}$ of subsets. Their finite intersection property gives one
+$S$ satisfying all tests simultaneously. The upper tests imply convergence
+and boundedness of the analysis map into $\ell^2(S)$. By continuity the
+lower estimate on the dense sequence extends to the sphere, giving even
+$1/C$ and hence the stated lower bound.
+\end{proof}
+
+\section{Conclusion and scope}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:sample} to \eqref{eq:final} with $v_k=e_k$, then
+transfer by the affine map in Section~1. For orthogonality we may work
+with $\mu_r$. We have $|\widehat\mu_r(t)|=\prod_{i\ge1}|\cos(\pi t r^i)|$
+by independence and dominated convergence. Its only zeros are
+$(2a+1)/(2r^i)$, $a\in\Z$, $i\ge1$, since $1-|\cos(\pi t r^i)|$ is
+summable in $i$. Three orthogonal exponentials would give three such
+differences summing to zero. Clearing powers of $r$ gives an integer
+polynomial relation, nontrivial since its value at one is a sum of
+three odd integers. This contradicts the transcendence proved in Section~2.
+\end{proof}
+
+\paragraph{Scope.}
+The argument does not classify the exceptional parameters. It uses the
+freedom to put the cutoff $L$ arbitrarily far beyond the last digit $n$
+of a filter and then choose the next block adaptively. In particular it
+does not decide the cases $r=2/5$ or $1/\sqrt6$ in \cite[Section 5.3]{WT}.
+
+\paragraph{Formal statement.}
+In \texttt{Interface.lean}, the declarations \texttt{generic\_frames} and
+\texttt{exact\_negation} state Theorem~\ref{thm:main} and negate the full
+equivalence in Section~1, including the endpoint. The proof uses Walsh
+functions for the block projections, the checked matrix theorem in \cite{PL}
+for sampling and single-bit flips for Fourier zeros. The counting measure
+consequence for \cite{WT} is an informal corollary.
+
+\paragraph{Provenance.}
+An AI coding agent operated by Ali Uyar assisted with mathematical
+development, Lean formalization, testing and exposition. Independent
+human peer review is pending.
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{Dai} X.-R. Dai, \emph{When does a Bernoulli convolution admit a spectrum?},
+Adv. Math. \textbf{231} (2012), 1681--1693.
+\bibitem{DLT} J. de Dios Pont, L. Liehr and M. A. Taylor,
+\emph{Cantor measures with odd base do not admit Fourier frames},
+\arx{2607.08656} (2026).
+\bibitem{FS} D. Freeman and D. Speegle, \emph{The discretization problem for continuous
+frames}, Adv. Math. \textbf{345} (2019), 784--813; \arx{1611.06469v2}.
+\bibitem{FSW} X.-Y. Fu, Z.-J. Song and W.-J. Wang,
+\emph{A Walsh-quotient obstruction for Fourier frames on odd reciprocal-power
+Bernoulli convolutions}, \arx{2607.10547v2} (2026).
+\bibitem{FW} X.-Y. Fu and W.-J. Wang, \emph{Nonexistence of frame measures for
+separated uniform consecutive-digit Bernoulli convolutions}, \arx{2608.19676} (2026).
+\bibitem{LW} C.-K. Lai and Y. Wang, \emph{Non-spectral fractal measures with Fourier
+frames}, J. Fractal Geom. \textbf{4} (2017), 305--327.
+\bibitem{MSS} A. W. Marcus, D. A. Spielman and N. Srivastava,
+\emph{Interlacing families II: Mixed characteristic polynomials and the
+Kadison--Singer problem}, Ann. of Math. (2) \textbf{182} (2015), 327--350.
+\bibitem{NOU} S. Nitzan, A. Olevskii and A. Ulanovskii,
+\emph{Exponential frames on unbounded sets}, Proc. Amer. Math. Soc.
+\textbf{144} (2016), 109--118.
+\bibitem{PL} Google DeepMind, \emph{Formal Papers and PaperLib},
+\href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Matrix/KadisonSingerPartition.lean}{\texttt{Matrix.kadisonSinger\_iterated\_partition}},
+revision \texttt{6fbdced1be1c}.
+\bibitem{WT} Z. Wang and W. Tang, \emph{Entropy and frame measures for self-similar
+measures}, \arx{2611.09190v1} (2026).
+\end{thebibliography}
+\end{document}
